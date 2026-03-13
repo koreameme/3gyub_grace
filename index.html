@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>은혜로 삼겹살 파티 - 랜덤 번호 추첨기</title>
+    <link rel="stylesheet" href="style.css?v=1.5">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+    <div class="container">
+        <header>
+            <h1 class="glow-text">은혜로 삼겹살 파티</h1>
+            <p class="subtitle">행운의 주인공은 누구?</p>
+        </header>
+
+        <main>
+            <section class="setup-card glass">
+                <div class="input-group">
+                    <div class="input-field">
+                        <label for="min-num">시작 번호</label>
+                        <input type="number" id="min-num" value="1" min="1" max="2000">
+                    </div>
+                    <div class="input-field">
+                        <label for="max-num">끝 번호</label>
+                        <input type="number" id="max-num" value="50" min="1" max="2000">
+                    </div>
+                </div>
+                <button id="set-range-btn" type="button" class="secondary-btn">범위 설정</button>
+
+                <div class="speed-control">
+                    <span class="label">추첨 속도</span>
+                    <div class="speed-options">
+                        <input type="radio" id="speed-normal" name="draw-speed" value="normal" checked>
+                        <label for="speed-normal">일반</label>
+                        <input type="radio" id="speed-turbo" name="draw-speed" value="turbo">
+                        <label for="speed-turbo">터보</label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="display-card glass">
+                <div class="number-display" id="current-number">?</div>
+                <button id="draw-btn" type="button" class="primary-btn">번호 추첨하기</button>
+            </section>
+
+            <section class="history-card glass">
+                <div class="card-header">
+                    <h2>추첨 기록</h2>
+                    <div class="header-actions">
+                        <span id="drawn-count">0 / 0</span>
+                        <button id="share-btn" type="button" class="icon-btn" title="결과 복사">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                                <polyline points="16 6 12 2 8 6"></polyline>
+                                <line x1="12" y1="2" x2="12" y2="15"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div id="history-list" class="history-list">
+                    <!-- 뽑힌 숫자 카드가 여기에 추가됩니다 -->
+                </div>
+            </section>
+
+            <section class="controls">
+                <button id="reset-btn" type="button" class="reset-btn">전체 초기화</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 은혜로 삼겹살 파티. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Audio elements -->
+    <!-- Sound Roll (Orchestral Drum Roll for Anticipation) -->
+    <audio id="sound-roll" src="https://cdn.pixabay.com/audio/2024/12/19/audio_03cc9cdf2c.mp3"
+        preload="auto"></audio>
+    <audio id="sound-win" src="https://assets.mixkit.co/active_storage/sfx/2020/2020-preview.mp3"
+        preload="auto"></audio>
+
+    <script>window.confirm = null;</script>
+    <script src="script.js?v=1.5"></script>
+</body>
+
+</html>
